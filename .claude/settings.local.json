@@ -1,0 +1,45 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:npmjs.com)",
+      "WebFetch(domain:www.npmjs.com)",
+      "WebFetch(domain:developer.mozilla.org)",
+      "WebFetch(domain:stackoverflow.com)",
+      "Bash(mkdir:*)",
+      "Bash(curl:*)",
+      "Bash(chmod:*)",
+      "Bash(rm:*)",
+      "Bash(mv:*)",
+      "Bash(cp:*)",
+      "Bash(npm:*)",
+      "Bash(npx:*)",
+      "Bash(node:*)",
+      "Bash(pytest:*)",
+      "Bash(python:*)",
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(eslint:*)",
+      "Bash(prettier:*)",
+      "Bash(claude memory)",
+      "Bash(claude autocompact --help)",
+      "Read(//Users/beasthouse/.claude/**)",
+      "Bash(~/.claude-code-docs/claude-docs-helper.sh:*)",
+      "Bash(cat:*)",
+      "Bash(bash:*)",
+      "Bash(claude --version)",
+      "Read(//home/node/.config/Code/User/**)",
+      "Bash(claude config list)",
+      "Read(//home/node/.claude/**)"
+    ],
+    "deny": [
+      "Bash(git push:*)",
+      "Bash(rm -rf /:*)"
+    ],
+    "ask": []
+  }
+}

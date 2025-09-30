@@ -1,3 +1,11 @@
+---
+## ⚠️ DEPRECATED DOCUMENT
+**Status:** This document is deprecated as of September 30, 2025.
+**Reason:** This TODO list was for the original "AI Homework Guardian" parental monitoring tool, which has been pivoted to "ThinkFirst" professional tool.
+**Current Tasks:** See `/planning/action_plan.md` for updated action items aligned with ThinkFirst strategy.
+**Note:** Many technical tasks remain relevant but need reframing for professional users rather than parents/children.
+---
+
 # AI Homework Guardian - TODO Tracker
 
 ## Current Status

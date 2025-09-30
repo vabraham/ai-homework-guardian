@@ -1,3 +1,11 @@
+---
+## ⚠️ DEPRECATED DOCUMENT
+**Status:** This document is deprecated as of September 30, 2025.
+**Reason:** This document describes the original "AI Homework Guardian" parental monitoring concept, which has been replaced by "ThinkFirst" - a professional cognitive fitness tool for knowledge workers.
+**Current Strategy:** See `/planning/master_plan.md` for the updated product strategy focused on empowering professionals to maintain cognitive sharpness while using AI.
+**Note:** Kept for reference only. Some concepts may be useful for future educational/parental features.
+---
+
 # AI Homework Guardian - Project Plan
 
 ## Problem Statement

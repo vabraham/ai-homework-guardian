@@ -8,16 +8,51 @@
 
 ## Executive Summary
 
-AI Homework Guardian is positioned to capture a rapidly emerging market at the intersection of parental control software and AI monitoring. With AI tool usage among teens doubling year-over-year (13% to 26% in 2024-2025) and the parental control software market projected to reach $3.39B by 2032 (CAGR 11.6%), this product addresses a genuine and growing concern among parents.
+**STRATEGIC REFRAME (Sept 30, 2025):** Based on MIT and Microsoft research validation, this product is repositioning from "AI usage reduction" to "AI mastery coaching." The real problem isn't AI use - it's passive consumption creating "cognitive debt."
+
+ThinkFirst is positioned to capture a rapidly emerging market at the intersection of AI literacy, cognitive skills development, and professional productivity. With 100M+ knowledge workers using AI daily and emerging research on "cognitive debt" from passive consumption, this product addresses a critical skill gap.
 
 **Key Findings:**
-- **Strong Product-Market Fit Potential**: 89% of students use ChatGPT for homework, creating clear monitoring need
-- **First-Mover Advantage**: No major competitor offers AI-specific homework monitoring
-- **Addressable Market**: 15.5M high school + middle school students in US = 15.5M potential parent customers
-- **Revenue Potential**: At $99/year with 1% market penetration = $15.3M ARR opportunity
-- **Critical Risks**: COPPA/FERPA compliance, AI platform UI changes, adoption barriers
+- **Research-Validated Problem**: MIT (2025) proves "cognitive debt" from passive AI use; Microsoft (2025) shows critical thinking shifts to verification, integration, and prompt refinement
+- **First-Mover Advantage**: No competitor measures AI engagement quality (only usage quantity)
+- **Addressable Market**: 100M+ knowledge workers globally; $1.7B global TAM
+- **Revenue Potential**: $25/month × 1% penetration = $300M+ ARR opportunity
+- **Critical Success Factor**: Position as AI mastery coach, not usage monitor
 
-**Recommendation**: **Proceed with MVP launch** but validate core assumptions with waitlist (target: 100+ signups) before full build. Focus on paid channels only after achieving 50+ paying customers organically.
+**Recommendation**: **Proceed with A/B validated messaging** - test "AI Mastery" vs "Cognitive Debt Prevention" framing. Build engagement quality metrics (iteration, modification, verification) not usage tracking.
+
+---
+
+## 0. Research Foundation for Strategic Reframe
+
+### MIT Media Lab (2025): "Your Brain on ChatGPT"
+- **Authors**: Kosmyna, Hauptmann, Yuan, et al.
+- **Key Finding**: "Cognitive Debt" - Passive AI consumption reduces brain connectivity
+- **Critical Metrics**:
+  - LLM users showed weakest neural networks vs brain-only or search users
+  - LLM users couldn't accurately quote their own work (ownership problem)
+  - Brain-to-LLM users (learned first, then used AI) outperformed LLM-only users
+- **Strategic Implication**: Problem = passive consumption, not AI use itself
+
+### Microsoft Research (2025): "The Impact of Generative AI on Critical Thinking"
+- **Presentation**: CHI 2025 Conference
+- **Key Finding**: Higher AI confidence correlates with LESS critical thinking
+- **Critical Insight**: GenAI shifts critical thinking to:
+  - Information verification
+  - Response integration
+  - Task stewardship
+  - Prompt refinement (quality of prompts matters)
+- **Strategic Implication**: These are measurable, coachable skills
+
+### Product Positioning Shift
+- **OLD**: Track usage to reduce AI dependency
+- **NEW**: Track engagement quality to build AI mastery
+- **Metrics Focus**:
+  - ✅ Prompt iteration depth
+  - ✅ Output modification rate
+  - ✅ Verification behaviors
+  - ✅ Time between prompts (reflection)
+  - ❌ NOT: Total time on AI, number of queries
 
 ---
 

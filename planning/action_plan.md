@@ -24,58 +24,84 @@ Week 4: Public Launch → Product Hunt, HN, Reddit
 
 **Create Landing Page**
 - [ ] Choose tool: Carrd ($19) or Webflow (free tier)
-- [ ] Buy domain: thinkfirst.ai or similar
-- [ ] Write copy:
-  - Headline: "Stop Letting AI Do Your Thinking"
-  - Subheadline: "Track your AI dependency and stay cognitively fit"
-  - Problem: AI is making us lazy thinkers
-  - Solution: ThinkFirst tracks patterns and celebrates thinking wins
-  - CTA: "Join the waitlist for early access"
+- [ ] Buy domain: thinkfirst.ai or similar (consider alternatives: aimasterycog.com, cognitiveedge.ai)
+- [ ] Write copy (A/B test two versions):
+  - **Version A - AI Mastery**: "Master AI Collaboration, Not Dependency"
+  - **Version B - Cognitive Debt**: "Prevent Cognitive Debt While Using AI"
+  - Problem: Passive AI consumption creates "cognitive debt" (MIT/Microsoft research)
+  - Solution: Track engagement quality (iteration, modification, verification) not usage quantity
+  - CTA: "Build AI mastery skills - Join the waitlist"
 - [ ] Add email capture (ConvertKit free tier)
 - [ ] Create simple privacy policy
-- [ ] Deploy and test signup flow
+- [ ] Deploy and test signup flow (split traffic 50/50 for A/B test)
 
-**Landing Page Copy Template:**
+**Landing Page Copy Template (AI Mastery Version):**
 ```
 [Hero Section]
-Stop Letting AI Do Your Thinking
-The first Chrome extension that helps you stay sharp while using ChatGPT, Claude, and other AI tools.
+Master AI Collaboration, Not Dependency
+The first Chrome extension that helps you maintain critical thinking while using ChatGPT, Claude, and other AI tools.
 
 [Problem]
-You use AI for everything. But are you getting smarter... or just lazier?
-MIT research shows AI users perform 40% worse at problem-solving when AI isn't available.
+You use AI to work faster. But are you developing "cognitive debt"?
+MIT research shows passive AI users can't quote their own work and lose critical thinking skills.
+The problem isn't AI use - it's passive consumption without engagement.
 
 [Solution]
-ThinkFirst passively tracks your AI interactions and gives you insights:
-✓ "You solved 3 problems before asking AI today!"
-✓ "Your debugging skills improved - trying 3x longer before asking for help"
-✓ "You're building better thinking habits"
+ThinkFirst tracks your AI engagement quality and builds mastery:
+✓ "You refined your prompt 4 times - strong critical thinking!"
+✓ "You modified 80% of AI output - shows ownership"
+✓ "You verified with 2 sources - excellent metacognition"
 
 [CTA]
-Be the first to try ThinkFirst.
+Build AI mastery skills. Join the waitlist.
 [Email field] [Join Waitlist]
-Limited beta spots available.
+Limited beta spots for professionals who want to master AI, not depend on it.
 ```
+
+**Alternative Landing Page Copy (Cognitive Debt Version):**
+```
+[Hero Section]
+Prevent Cognitive Debt While Using AI
+Stay sharp while using ChatGPT, Claude, and other AI tools - backed by MIT research.
+
+[Problem]
+Passive AI consumption creates "cognitive debt" - you think you understand, but can't perform.
+MIT (2025): AI users showed weakest brain connectivity and couldn't quote their own work.
+Microsoft (2025): Higher AI confidence = less critical thinking.
+
+[Solution]
+ThinkFirst monitors engagement quality, not just usage:
+✓ Track prompt iteration depth (critical thinking)
+✓ Measure output modification (ownership)
+✓ Celebrate verification behaviors (metacognition)
+
+[CTA]
+Prevent cognitive debt. Master AI collaboration.
+[Email field] [Join Waitlist]
+Research-backed approach to AI literacy.
+```
+
+**A/B Test Recommendation:** Create both versions and split traffic 50/50 to see which converts better.
 
 ### Day 3-5: Traffic Generation
 
 **Organic Posting**
-- [ ] Post on Indie Hackers: "Building a tool to prevent AI dependency"
-- [ ] Post on HackerNews: "Ask HN: Is AI making you a worse programmer?"
-- [ ] Tweet thread: "I tracked my AI usage for 30 days..."
-- [ ] LinkedIn post: "The hidden cost of AI assistance"
-- [ ] Reddit r/productivity: "Anyone else worried about AI dependency?"
+- [ ] Post on Indie Hackers: "Building a tool to master AI collaboration, not just reduce usage"
+- [ ] Post on HackerNews: "Ask HN: How do you prevent cognitive debt while using AI?"
+- [ ] Tweet thread: "MIT study: Passive AI users can't quote their own work. I'm tracking my AI mastery..."
+- [ ] LinkedIn post: "The difference between AI mastery and AI dependency"
+- [ ] Reddit r/productivity: "Cognitive debt from AI - are you building mastery or dependency?"
 
 **Paid Ads ($500 budget)**
 - [ ] Facebook Ads ($250)
   - Target: Developers, writers, consultants
   - Age: 25-45
-  - Interests: AI, ChatGPT, productivity
-  - Copy: "Is AI making you dumber?"
+  - Interests: AI, ChatGPT, productivity, skill development
+  - Copy: "Master AI collaboration - prevent cognitive debt"
 - [ ] LinkedIn Ads ($250)
   - Target: Software developers, tech professionals
   - Seniority: Individual contributors
-  - Copy: "Stay sharp in the age of AI"
+  - Copy: "Build AI literacy skills backed by MIT research"
 
 ### Day 6-7: Analysis & Decision
 

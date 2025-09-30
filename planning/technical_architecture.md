@@ -18,19 +18,23 @@ ThinkFirst is a Chrome extension and web dashboard that helps knowledge workers 
 - Minimal permissions (specific domains only)
 
 ### 2. Pattern Detection Engine
-**Purpose**: Identify cognitive patterns and dependency indicators
+**Purpose**: Identify AI engagement quality and mastery indicators
 
-**V1 Approach**: Client-side analysis
-- Thinking duration tracking (time before asking AI)
-- Query complexity analysis
-- Problem-solving attempt detection
-- Frequency and timing patterns
+**V1 Approach**: Client-side analysis (Research-Backed Metrics)
+- **Prompt iteration tracking**: Count refinements within session (critical thinking - Microsoft research)
+- **Output modification detection**: Track copy-paste vs modification (ownership - MIT research)
+- **Verification behavior**: Detect switching to other sources/tabs (metacognition - Microsoft research)
+- **Reflection time**: Time before first prompt and between iterations (thinking indicator)
+- **Session grouping**: Identify related interactions for context
 - Local processing for privacy
 
 **V2+ Enhancement**: Server-side ML models for deeper insights
+- Prompt quality scoring using NLP
+- Pattern recognition across users (anonymized benchmarking)
+- Personalized coaching recommendations
 
 ### 3. Web Dashboard
-**Purpose**: Display insights and cognitive fitness metrics
+**Purpose**: Display AI Mastery insights and engagement quality metrics
 
 **Technology Stack**:
 - React + Tailwind CSS for rapid development
@@ -104,36 +108,55 @@ CREATE TABLE users (
   }'::jsonb
 );
 
--- AI Interactions table
+-- AI Interactions table (Engagement Quality Metrics)
 CREATE TABLE ai_interactions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
   platform TEXT NOT NULL, -- 'chatgpt', 'claude', 'gemini', 'perplexity'
-  query_text TEXT, -- Hashed for privacy
-  thinking_duration INTEGER, -- Seconds spent before asking AI
+
+  -- Engagement Quality Metrics (Research-Backed)
+  prompt_iteration_count INTEGER DEFAULT 1, -- How many times prompt was refined (critical thinking indicator)
+  output_modification_rate NUMERIC(3,2), -- % of AI output modified (ownership indicator - MIT metric)
+  verification_behavior BOOLEAN DEFAULT false, -- Did user verify with other sources (metacognition - Microsoft)
+  time_to_first_prompt INTEGER, -- Seconds thinking before first query (reflection indicator)
+  time_between_iterations INTEGER, -- Average time between prompt refinements
+
+  -- Legacy/Context
+  query_hash TEXT, -- Hashed for privacy, not stored in plaintext
   interaction_type TEXT, -- 'debugging', 'writing', 'research', 'problem_solving'
+  session_id UUID, -- Group related interactions
   timestamp TIMESTAMP DEFAULT NOW(),
-  metadata JSONB -- Additional context
+  metadata JSONB -- Additional context, verification sources, etc.
 );
 
--- Cognitive Patterns table
+-- Cognitive Patterns table (AI Mastery Tracking)
 CREATE TABLE cognitive_patterns (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-  pattern_type TEXT NOT NULL, -- 'over_reliance', 'healthy_use', 'improving'
   date DATE NOT NULL,
-  score INTEGER, -- Cognitive fitness score (0-100)
-  insights JSONB, -- Daily insights data
-  created_at TIMESTAMP DEFAULT NOW()
+
+  -- AI Mastery Score Components (Research-Based)
+  ai_mastery_score INTEGER, -- Overall AI Mastery Score (0-100)
+  avg_prompt_iterations NUMERIC(4,2), -- Average iterations per session
+  avg_output_modification NUMERIC(3,2), -- Average modification rate
+  verification_frequency NUMERIC(3,2), -- % of interactions with verification
+  reflection_time_avg INTEGER, -- Average time thinking before prompting
+
+  -- Qualitative Patterns
+  pattern_type TEXT, -- 'mastery_building', 'passive_consumption', 'improving', 'regressing'
+  insights JSONB, -- Daily insights: celebration messages, concerns, recommendations
+  created_at TIMESTAMP DEFAULT NOW(),
+
+  UNIQUE(user_id, date) -- One record per user per day
 );
 
--- Achievements table (gamification)
+-- Achievements table (AI Mastery Gamification)
 CREATE TABLE achievements (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-  achievement_type TEXT NOT NULL, -- 'thinking_streak', 'problem_solver', etc.
+  achievement_type TEXT NOT NULL, -- 'prompt_master', 'verification_champion', 'iteration_expert', 'mastery_streak', etc.
   achieved_at TIMESTAMP DEFAULT NOW(),
-  metadata JSONB
+  metadata JSONB -- Details: streak length, score achieved, specific accomplishment
 );
 
 -- Team Features (V2)

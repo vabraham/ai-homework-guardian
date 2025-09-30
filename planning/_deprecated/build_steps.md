@@ -1,3 +1,11 @@
+---
+## ⚠️ DEPRECATED DOCUMENT
+**Status:** This document is deprecated as of September 30, 2025.
+**Reason:** These build steps were for the original parental monitoring concept. The new "ThinkFirst" product for professionals requires different implementation priorities.
+**Current Build Plan:** See `/planning/action_plan.md` for updated build steps focused on cognitive fitness tracking for professionals.
+**Note:** Core technical approaches (Chrome extension, dashboard) remain valid but UI/UX and features need complete redesign.
+---
+
 # AI Homework Guardian - Build Steps
 
 ## 2-Week Development Timeline

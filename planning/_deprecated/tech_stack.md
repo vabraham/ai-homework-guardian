@@ -1,3 +1,11 @@
+---
+## ⚠️ DEPRECATED DOCUMENT
+**Status:** This document is deprecated as of September 30, 2025.
+**Reason:** Written for the original parental monitoring concept. Technical choices have been extracted and updated for ThinkFirst.
+**Current Technical Docs:** See `/planning/technical_architecture.md` for the updated technical architecture focused on professional cognitive fitness tracking.
+**Note:** Core technical decisions remain valid but the context and implementation details have changed.
+---
+
 # AI Homework Guardian - Tech Stack
 
 ## Technology Decisions & Rationale

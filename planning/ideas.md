@@ -19,22 +19,41 @@ The original concept was focused on parental monitoring of children's AI usage t
 
 ## Scientific Foundation
 
-**MIT Research (2024)**: Study of 758 ChatGPT users found they "underperformed at neural, linguistic, and behavioral levels" compared to non-users. Users showed decreased activation in brain regions associated with creative thinking and problem-solving.
+**MIT Media Lab Study (2025): "Your Brain on ChatGPT"**
+- Authors: Kosmyna, Hauptmann, Yuan, et al.
+- Key Finding: "Cognitive Debt" - Passive AI consumption leads to reduced brain connectivity
+- LLM users showed weakest neural networks compared to brain-only or search engine users
+- Critical metric: LLM users couldn't accurately quote their own work (ownership problem)
+- Over 4 months, LLM users consistently underperformed at neural, linguistic, and behavioral levels
+- **Key Insight**: Brain-to-LLM users (learned skills first, then used AI) outperformed LLM-only users
+- **Implication**: Problem isn't AI use itself - it's passive consumption without engagement
 
-**Microsoft Study (2025)**: "The Illusion of Understanding" - Higher AI confidence correlates with reduced critical thinking. Users who relied heavily on AI tools showed 40% lower performance on reasoning tasks when AI was unavailable.
+**Microsoft Research (2025): "The Impact of Generative AI on Critical Thinking"**
+- Presented at CHI 2025 Conference
+- Key Finding: "Illusion of Understanding" - Higher AI confidence = less critical thinking
+- Higher self-confidence in own abilities = more critical thinking (but higher perceived cost)
+- Critical Insight: GenAI shifts critical thinking toward:
+  - Information verification
+  - Response integration
+  - Task stewardship
+  - Prompt refinement
+- **Implication**: These are measurable skills that can be coached and tracked
 
 **GPS-Navigation Parallel**: Multiple studies (Ishikawa et al., 2008; Ruginski et al., 2019) confirm GPS dependency reduces spatial memory and navigation skills by up to 50% within 3 years of regular use.
 
 **Cognitive Offloading Research**: Storm & Stone (2015) demonstrated that easy access to information reduces memory formation. Applied to AI: instant answers prevent deep learning pathways from forming.
 
-These findings validate our core hypothesis: Without intentional practice, AI dependency will create a generation of cognitively diminished knowledge workers.
+**Strategic Reframe Based on Research:**
+- ❌ OLD HYPOTHESIS: "AI usage causes cognitive atrophy"
+- ✅ NEW HYPOTHESIS: "Passive AI consumption creates cognitive debt - the solution is engagement quality, not usage reduction"
+- **Product Implication**: Track and coach prompt iteration, output modification, verification behaviors - not just usage time
 
 ---
 
 ## Version 1: "ThinkFirst" - Professional AI Coaching Extension ⭐ RECOMMENDED
 
 ### Positioning
-**"Don't let AI make you dumber - stay sharp while using AI"**
+**"Master AI collaboration - prevent cognitive debt while using powerful tools"**
 
 ### Target Market
 Knowledge workers: developers, writers, consultants, researchers, analysts, designers
@@ -47,15 +66,16 @@ Knowledge workers: developers, writers, consultants, researchers, analysts, desi
 
 ### Core Features
 
-**MVP (Week 1-2)** - "Passive Insights First" Approach:
-- Chrome extension tracks AI interactions (ChatGPT, Claude, Gemini, Perplexity)
-- **Passive monitoring** - no interruptions initially
-- End-of-day insights: Performance-linked metrics
-  - "Your debugging improved - 3 attempts before asking AI vs 0 last week"
-  - "You solved 2 problems independently today"
-  - NOT just time tracking ("You spent 45 min on AI")
-- Optional reflection prompts (user can enable/disable)
-- Focus on celebration of thinking wins, not judgment
+**MVP (Week 1-2)** - "Engagement Quality First" Approach:
+- Chrome extension tracks AI interaction quality (ChatGPT, Claude, Gemini, Perplexity)
+- **Passive monitoring** - no interruptions, just metacognitive awareness
+- End-of-day insights: Engagement quality metrics (research-backed)
+  - "You refined your prompt 4 times - strong critical thinking!"
+  - "You modified 80% of AI output - shows ownership" (MIT metric)
+  - "You verified with 2 sources - excellent metacognition" (Microsoft research)
+  - NOT just time/quantity tracking ("You sent 50 prompts")
+- Metacognitive reflection prompts (user can enable/disable)
+- Focus on celebrating mastery behaviors, not reducing AI usage
 
 **V2 (Month 2-3)**:
 - Weekly insights: "You're over-relying on AI for debugging"

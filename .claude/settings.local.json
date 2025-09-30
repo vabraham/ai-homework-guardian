@@ -36,7 +36,14 @@
       "Bash(claude --version)",
       "Read(//home/node/.config/Code/User/**)",
       "Bash(claude config list)",
-      "Read(//home/node/.claude/**)"
+      "Read(//home/node/.claude/**)",
+      "WebFetch(domain:files.eric.ed.gov)",
+      "WebSearch",
+      "WebFetch(domain:time.com)",
+      "WebFetch(domain:slejournal.springeropen.com)",
+      "WebFetch(domain:www.tandfonline.com)",
+      "WebFetch(domain:educationaltechnologyjournal.springeropen.com)",
+      "WebFetch(domain:unesdoc.unesco.org)"
     ],
     "deny": [
       "Bash(git push:*)",

@@ -5,6 +5,119 @@ ThinkFirst is a Chrome extension and web dashboard that helps knowledge workers 
 
 ---
 
+## Platform Approach Decision
+
+### Why Browser Extension (Not Web App or Desktop App)
+
+This was a critical architectural decision that required analysis of three primary approaches:
+
+#### Option 1: Browser Extension ⭐ **CHOSEN FOR MVP**
+
+**Pros:**
+- ✅ **Direct DOM access**: Can track prompt iterations, edits, copy-paste behavior in real-time
+- ✅ **Passive monitoring**: Runs automatically when user visits AI platforms
+- ✅ **Low installation friction**: Install once, works everywhere across tabs
+- ✅ **Platform coverage**: All major AI tools are web-based (ChatGPT, Claude, Gemini, Perplexity)
+- ✅ **Distribution**: Chrome Web Store provides discovery and automatic updates
+- ✅ **Cross-session tracking**: Can correlate behavior across multiple AI platforms in one session
+
+**Cons:**
+- ❌ **Brittle**: AI platforms change UI frequently (DOM selectors break)
+- ❌ **Limited to browser**: Can't track IDE extensions (Copilot, Cursor) or native apps
+- ❌ **Extension fatigue**: Users already have many extensions
+- ❌ **Review process**: Chrome Web Store approval takes 2-4 weeks
+- ❌ **Mobile gap**: Doesn't work on mobile browsers
+
+#### Option 2: Web App (Screen Sharing/Manual Entry)
+
+**Pros:**
+- ✅ Platform independent
+- ✅ No installation friction
+- ✅ Mobile friendly
+- ✅ Easier to iterate (no store approval)
+
+**Cons:**
+- ❌ **Can't track engagement quality automatically**: No way to detect prompt iterations, output modifications, verification behaviors
+- ❌ **Requires manual input**: Users must self-report interactions
+- ❌ **Low engagement**: Users forget to log
+- ❌ **Privacy concerns**: Screen recording raises red flags
+- ❌ **Core value prop broken**: Can't passively measure research-backed metrics
+
+#### Option 3: Desktop App (System-Level Monitoring)
+
+**Pros:**
+- ✅ Comprehensive coverage (browser + IDE + native apps)
+- ✅ More powerful system-level APIs
+- ✅ Can detect tab switches, clipboard usage
+
+**Cons:**
+- ❌ **Massive friction**: Download, install, grant system permissions
+- ❌ **Platform-specific builds**: Separate apps for Windows, Mac, Linux (3x dev effort)
+- ❌ **Distribution challenge**: No app store presence initially
+- ❌ **Privacy nightmare**: System-level access feels like keylogger
+- ❌ **Lower conversion**: Much harder to get users to download desktop app vs install extension
+
+### Decision: Browser Extension + Web Dashboard Hybrid
+
+**MVP Architecture:**
+1. **Browser Extension**: Tracks engagement quality metrics on AI platforms
+2. **Web Dashboard**: Rich analytics, AI Mastery Score, coaching insights (mobile-friendly)
+
+**Rationale:**
+- Core value prop (tracking prompt iterations, output modifications, verification) **requires DOM access**
+- All target AI platforms are currently web-based
+- Lowest friction for validation phase (beta users will install extension, won't download desktop app)
+- Can expand to desktop companion app in V2 if validated demand exists
+
+### Mitigation Strategies for "Brittleness" Concern
+
+The biggest risk with browser extensions is AI platforms changing their UI, breaking our DOM selectors. This is a **solvable engineering problem**, not a deal-breaker.
+
+**Technical Mitigations:**
+
+1. **Multi-Selector Strategy**:
+   ```javascript
+   // Test 3-5 different selectors for each element
+   const PROMPT_INPUT_SELECTORS = [
+     'textarea[data-id="root"]',           // Primary
+     '#prompt-textarea',                    // Fallback 1
+     'textarea[placeholder*="message"]',    // Fallback 2
+     'form textarea:first-of-type',         // Fallback 3
+     '[contenteditable="true"]'             // Last resort
+   ];
+   ```
+
+2. **Automated Platform Testing**:
+   - Daily automated tests against live AI platforms (Playwright/Puppeteer)
+   - Alert system when selectors fail
+   - < 24hr turnaround for fixes
+
+3. **User Reporting**:
+   - "Is ThinkFirst working correctly?" button in extension
+   - Automatic error reporting to Sentry
+   - User feedback loop for platform changes
+
+4. **Resilient Design**:
+   - Graceful degradation: if one metric fails, others continue working
+   - Platform-specific modules: isolate breaking changes to one platform
+   - Version-specific selectors: detect platform version and adapt
+
+5. **Community Monitoring**:
+   - Monitor AI platform changelog/release notes
+   - Beta testing with early adopters
+   - Canary deployments (10% of users get updates first)
+
+**Budget Allocation:**
+- 20% of ongoing development time for maintenance and platform updates
+- This is the **competitive moat**: once solved, hard for others to replicate
+
+**V2 Expansion Options** (only if validated demand):
+- Safari/Firefox extensions (broader browser coverage)
+- Desktop companion app for IDE AI assistants (Copilot, Cursor)
+- Mobile PWA for on-the-go insights (read-only dashboard)
+
+---
+
 ## Core Architecture Components
 
 ### 1. Browser Extension (Manifest V3)
@@ -18,19 +131,23 @@ ThinkFirst is a Chrome extension and web dashboard that helps knowledge workers 
 - Minimal permissions (specific domains only)
 
 ### 2. Pattern Detection Engine
-**Purpose**: Identify cognitive patterns and dependency indicators
+**Purpose**: Identify AI engagement quality and mastery indicators
 
-**V1 Approach**: Client-side analysis
-- Thinking duration tracking (time before asking AI)
-- Query complexity analysis
-- Problem-solving attempt detection
-- Frequency and timing patterns
+**V1 Approach**: Client-side analysis (Research-Backed Metrics)
+- **Prompt iteration tracking**: Count refinements within session (critical thinking - Microsoft research)
+- **Output modification detection**: Track copy-paste vs modification (ownership - MIT research)
+- **Verification behavior**: Detect switching to other sources/tabs (metacognition - Microsoft research)
+- **Reflection time**: Time before first prompt and between iterations (thinking indicator)
+- **Session grouping**: Identify related interactions for context
 - Local processing for privacy
 
 **V2+ Enhancement**: Server-side ML models for deeper insights
+- Prompt quality scoring using NLP
+- Pattern recognition across users (anonymized benchmarking)
+- Personalized coaching recommendations
 
 ### 3. Web Dashboard
-**Purpose**: Display insights and cognitive fitness metrics
+**Purpose**: Display AI Mastery insights and engagement quality metrics
 
 **Technology Stack**:
 - React + Tailwind CSS for rapid development
@@ -104,36 +221,55 @@ CREATE TABLE users (
   }'::jsonb
 );
 
--- AI Interactions table
+-- AI Interactions table (Engagement Quality Metrics)
 CREATE TABLE ai_interactions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
   platform TEXT NOT NULL, -- 'chatgpt', 'claude', 'gemini', 'perplexity'
-  query_text TEXT, -- Hashed for privacy
-  thinking_duration INTEGER, -- Seconds spent before asking AI
+
+  -- Engagement Quality Metrics (Research-Backed)
+  prompt_iteration_count INTEGER DEFAULT 1, -- How many times prompt was refined (critical thinking indicator)
+  output_modification_rate NUMERIC(3,2), -- % of AI output modified (ownership indicator - MIT metric)
+  verification_behavior BOOLEAN DEFAULT false, -- Did user verify with other sources (metacognition - Microsoft)
+  time_to_first_prompt INTEGER, -- Seconds thinking before first query (reflection indicator)
+  time_between_iterations INTEGER, -- Average time between prompt refinements
+
+  -- Legacy/Context
+  query_hash TEXT, -- Hashed for privacy, not stored in plaintext
   interaction_type TEXT, -- 'debugging', 'writing', 'research', 'problem_solving'
+  session_id UUID, -- Group related interactions
   timestamp TIMESTAMP DEFAULT NOW(),
-  metadata JSONB -- Additional context
+  metadata JSONB -- Additional context, verification sources, etc.
 );
 
--- Cognitive Patterns table
+-- Cognitive Patterns table (AI Mastery Tracking)
 CREATE TABLE cognitive_patterns (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-  pattern_type TEXT NOT NULL, -- 'over_reliance', 'healthy_use', 'improving'
   date DATE NOT NULL,
-  score INTEGER, -- Cognitive fitness score (0-100)
-  insights JSONB, -- Daily insights data
-  created_at TIMESTAMP DEFAULT NOW()
+
+  -- AI Mastery Score Components (Research-Based)
+  ai_mastery_score INTEGER, -- Overall AI Mastery Score (0-100)
+  avg_prompt_iterations NUMERIC(4,2), -- Average iterations per session
+  avg_output_modification NUMERIC(3,2), -- Average modification rate
+  verification_frequency NUMERIC(3,2), -- % of interactions with verification
+  reflection_time_avg INTEGER, -- Average time thinking before prompting
+
+  -- Qualitative Patterns
+  pattern_type TEXT, -- 'mastery_building', 'passive_consumption', 'improving', 'regressing'
+  insights JSONB, -- Daily insights: celebration messages, concerns, recommendations
+  created_at TIMESTAMP DEFAULT NOW(),
+
+  UNIQUE(user_id, date) -- One record per user per day
 );
 
--- Achievements table (gamification)
+-- Achievements table (AI Mastery Gamification)
 CREATE TABLE achievements (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID REFERENCES users(id) ON DELETE CASCADE,
-  achievement_type TEXT NOT NULL, -- 'thinking_streak', 'problem_solver', etc.
+  achievement_type TEXT NOT NULL, -- 'prompt_master', 'verification_champion', 'iteration_expert', 'mastery_streak', etc.
   achieved_at TIMESTAMP DEFAULT NOW(),
-  metadata JSONB
+  metadata JSONB -- Details: streak length, score achieved, specific accomplishment
 );
 
 -- Team Features (V2)

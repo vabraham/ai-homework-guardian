@@ -5,6 +5,119 @@ ThinkFirst is a Chrome extension and web dashboard that helps knowledge workers 
 
 ---
 
+## Platform Approach Decision
+
+### Why Browser Extension (Not Web App or Desktop App)
+
+This was a critical architectural decision that required analysis of three primary approaches:
+
+#### Option 1: Browser Extension ⭐ **CHOSEN FOR MVP**
+
+**Pros:**
+- ✅ **Direct DOM access**: Can track prompt iterations, edits, copy-paste behavior in real-time
+- ✅ **Passive monitoring**: Runs automatically when user visits AI platforms
+- ✅ **Low installation friction**: Install once, works everywhere across tabs
+- ✅ **Platform coverage**: All major AI tools are web-based (ChatGPT, Claude, Gemini, Perplexity)
+- ✅ **Distribution**: Chrome Web Store provides discovery and automatic updates
+- ✅ **Cross-session tracking**: Can correlate behavior across multiple AI platforms in one session
+
+**Cons:**
+- ❌ **Brittle**: AI platforms change UI frequently (DOM selectors break)
+- ❌ **Limited to browser**: Can't track IDE extensions (Copilot, Cursor) or native apps
+- ❌ **Extension fatigue**: Users already have many extensions
+- ❌ **Review process**: Chrome Web Store approval takes 2-4 weeks
+- ❌ **Mobile gap**: Doesn't work on mobile browsers
+
+#### Option 2: Web App (Screen Sharing/Manual Entry)
+
+**Pros:**
+- ✅ Platform independent
+- ✅ No installation friction
+- ✅ Mobile friendly
+- ✅ Easier to iterate (no store approval)
+
+**Cons:**
+- ❌ **Can't track engagement quality automatically**: No way to detect prompt iterations, output modifications, verification behaviors
+- ❌ **Requires manual input**: Users must self-report interactions
+- ❌ **Low engagement**: Users forget to log
+- ❌ **Privacy concerns**: Screen recording raises red flags
+- ❌ **Core value prop broken**: Can't passively measure research-backed metrics
+
+#### Option 3: Desktop App (System-Level Monitoring)
+
+**Pros:**
+- ✅ Comprehensive coverage (browser + IDE + native apps)
+- ✅ More powerful system-level APIs
+- ✅ Can detect tab switches, clipboard usage
+
+**Cons:**
+- ❌ **Massive friction**: Download, install, grant system permissions
+- ❌ **Platform-specific builds**: Separate apps for Windows, Mac, Linux (3x dev effort)
+- ❌ **Distribution challenge**: No app store presence initially
+- ❌ **Privacy nightmare**: System-level access feels like keylogger
+- ❌ **Lower conversion**: Much harder to get users to download desktop app vs install extension
+
+### Decision: Browser Extension + Web Dashboard Hybrid
+
+**MVP Architecture:**
+1. **Browser Extension**: Tracks engagement quality metrics on AI platforms
+2. **Web Dashboard**: Rich analytics, AI Mastery Score, coaching insights (mobile-friendly)
+
+**Rationale:**
+- Core value prop (tracking prompt iterations, output modifications, verification) **requires DOM access**
+- All target AI platforms are currently web-based
+- Lowest friction for validation phase (beta users will install extension, won't download desktop app)
+- Can expand to desktop companion app in V2 if validated demand exists
+
+### Mitigation Strategies for "Brittleness" Concern
+
+The biggest risk with browser extensions is AI platforms changing their UI, breaking our DOM selectors. This is a **solvable engineering problem**, not a deal-breaker.
+
+**Technical Mitigations:**
+
+1. **Multi-Selector Strategy**:
+   ```javascript
+   // Test 3-5 different selectors for each element
+   const PROMPT_INPUT_SELECTORS = [
+     'textarea[data-id="root"]',           // Primary
+     '#prompt-textarea',                    // Fallback 1
+     'textarea[placeholder*="message"]',    // Fallback 2
+     'form textarea:first-of-type',         // Fallback 3
+     '[contenteditable="true"]'             // Last resort
+   ];
+   ```
+
+2. **Automated Platform Testing**:
+   - Daily automated tests against live AI platforms (Playwright/Puppeteer)
+   - Alert system when selectors fail
+   - < 24hr turnaround for fixes
+
+3. **User Reporting**:
+   - "Is ThinkFirst working correctly?" button in extension
+   - Automatic error reporting to Sentry
+   - User feedback loop for platform changes
+
+4. **Resilient Design**:
+   - Graceful degradation: if one metric fails, others continue working
+   - Platform-specific modules: isolate breaking changes to one platform
+   - Version-specific selectors: detect platform version and adapt
+
+5. **Community Monitoring**:
+   - Monitor AI platform changelog/release notes
+   - Beta testing with early adopters
+   - Canary deployments (10% of users get updates first)
+
+**Budget Allocation:**
+- 20% of ongoing development time for maintenance and platform updates
+- This is the **competitive moat**: once solved, hard for others to replicate
+
+**V2 Expansion Options** (only if validated demand):
+- Safari/Firefox extensions (broader browser coverage)
+- Desktop companion app for IDE AI assistants (Copilot, Cursor)
+- Mobile PWA for on-the-go insights (read-only dashboard)
+
+---
+
 ## Core Architecture Components
 
 ### 1. Browser Extension (Manifest V3)
